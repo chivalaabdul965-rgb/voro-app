@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Voro - Aesthetic Generator</title>
+    <meta name="description" content="Generate aesthetic carousels with Voro.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+    <div id="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon"><i data-feather="aperture"></i></span>
+                <h1>Voro</h1>
+            </div>
+            <button class="icon-button" aria-label="Settings"><i data-feather="settings"></i></button>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Upload -->
+            <section class="upload-section">
+                <div class="glass-panel uploader" id="upload-zone">
+                    <input type="file" id="image-upload" accept="image/*" hidden>
+                    <div class="upload-content" id="upload-content">
+                        <div class="upload-icon-wrapper">
+                            <i data-feather="image"></i>
+                            <div class="plus-badge"><i data-feather="plus"></i></div>
+                        </div>
+                        <p>Upload subject (e.g., your face/object)</p>
+                    </div>
+                    <div class="preview-container hidden" id="preview-container">
+                        <img id="image-preview" src="" alt="Base Image Preview">
+                        <button class="remove-btn" id="remove-image" aria-label="Remove image"><i data-feather="x"></i></button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Prompt -->
+            <section class="prompt-section">
+                <div class="glass-panel prompt-container">
+                    <label for="prompt-input" class="section-label">Describe the background or scene</label>
+                    <textarea id="prompt-input" placeholder="e.g., 'A vibrant cyberpunk city at night with neon signs...'"></textarea>
+                    
+                    <div class="vibes-section">
+                        <label class="section-label small-label">Or pick a Voro Vibe (1-Click Style)</label>
+                        <div class="vibes-scroll">
+                            <button class="vibe-btn active" data-vibe="none">None</button>
+                            <button class="vibe-btn" data-vibe="ceo">🏙️ CEO Studio</button>
+                            <button class="vibe-btn" data-vibe="cyberpunk">🔮 Neon Cyberpunk</button>
+                            <button class="vibe-btn" data-vibe="minimal">🌿 Zen Minimalist</button>
+                            <button class="vibe-btn" data-vibe="billionaire">💸 Billionaire</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Generate Action -->
+            <div class="action-section">
+                <button id="generate-btn" class="primary-btn" disabled>
+                    <span class="btn-text">Generate Art</span>
+                    <span class="btn-icon"><i data-feather="sparkles"></i></span>
+                </button>
+            </div>
+
+            <!-- Results Section (Hidden initially) -->
+            <section id="results-section" class="results-section hidden">
+                <h2 class="section-title">Your Masterpieces</h2>
+                <div class="carousel-container">
+                    <div class="carousel-track" id="carousel-track">
+                        <!-- Generated images will be injected here -->
+                    </div>
+                    <div class="carousel-indicators" id="carousel-indicators">
+                        <!-- Indicators will be injected here -->
+                    </div>
+                </div>
+                
+                <div class="action-row">
+                    <button class="secondary-btn" id="download-btn"><i data-feather="download"></i> Save All</button>
+                    <button class="secondary-btn" id="share-btn"><i data-feather="share-2"></i> Share</button>
+                </div>
+            </section>
+
+            <!-- Loading Overlay -->
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="spinner-container">
+                    <div class="glow-ring"></div>
+                    <div class="spinner-icon"><i data-feather="loader" class="spin"></i></div>
+                </div>
+                
+                <!-- Secret Sauce Toast -->
+                <div id="secret-toast" class="secret-toast hidden">
+                    <i data-feather="lock"></i>
+                    <span>Injecting Voro Secret Prompt Formula...</span>
+                </div>
+
+                <p class="loading-text">Manifesting your vision...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        feather.replace();
+    </script>
+</body>
+</html>
